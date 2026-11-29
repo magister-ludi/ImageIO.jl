@@ -278,7 +278,12 @@ Threads.nthreads() <= 1 && @info "Threads.nthreads() = $(Threads.nthreads()), mu
                 f = File{format"PCX"}(joinpath(tmpdir, "test_fpath.pcx"))
                 ImageIO.save(f, img)
                 img_saveload = ImageIO.load(f)
-                @test eltype(img_saveload) == RGB{N0f8}
+                @test img == img_saveload
+                @test typeof(img_saveload) == ImageIO.canonical_type(f, img_saveload)
+
+                open(io->ImageIO.save(Stream{format"PCX"}(io), img), joinpath(tmpdir, "test_io.pcx"), "w")
+                img_saveload = open(io->ImageIO.load(Stream{format"PCX"}(io)), joinpath(tmpdir, "test_io.pcx"))
+                @test img == img_saveload
                 @test typeof(img_saveload) == ImageIO.canonical_type(f, img_saveload)
            end
         end
@@ -291,7 +296,12 @@ Threads.nthreads() <= 1 && @info "Threads.nthreads() = $(Threads.nthreads()), mu
                 imgs_saveload = ImageIO.load(f)
                 @test length(imgs_saveload) == 5
                 @test eltype(imgs_saveload) <: Matrix
-                @test eltype(imgs_saveload[1]) == RGB{N0f8}
+                @test imgs_saveload == imgs
+                @test typeof(imgs_saveload) == ImageIO.canonical_type(f, imgs_saveload)
+
+                open(io->ImageIO.save(Stream{format"DCX"}(io), imgs), joinpath(tmpdir, "test_io.dcx"), "w")
+                imgs_saveload = open(io->ImageIO.load(Stream{format"DCX"}(io)), joinpath(tmpdir, "test_io.dcx"))
+                @test imgs == imgs_saveload
                 @test typeof(imgs_saveload) == ImageIO.canonical_type(f, imgs_saveload)
            end
         end
@@ -304,6 +314,11 @@ Threads.nthreads() <= 1 && @info "Threads.nthreads() = $(Threads.nthreads()), mu
                 img_saveload = ImageIO.load(f)
                 @test eltype(img_saveload) == RGBA{N0f8}
                 @test typeof(img_saveload) == ImageIO.canonical_type(f, img_saveload)
+
+                open(io->ImageIO.save(Stream{format"PCX"}(io), img), joinpath(tmpdir, "test_io.pcx"), "w")
+                img_saveload = open(io->ImageIO.load(Stream{format"PCX"}(io)), joinpath(tmpdir, "test_io.pcx"))
+                @test img == img_saveload
+                @test typeof(img_saveload) == ImageIO.canonical_type(f, img_saveload)
            end
         end
 
@@ -315,7 +330,12 @@ Threads.nthreads() <= 1 && @info "Threads.nthreads() = $(Threads.nthreads()), mu
                 imgs_saveload = ImageIO.load(f)
                 @test length(imgs_saveload) == 5
                 @test eltype(imgs_saveload) <: Matrix
-                @test eltype(imgs_saveload[1]) == RGBA{N0f8}
+                @test imgs_saveload == imgs
+                @test typeof(imgs_saveload) == ImageIO.canonical_type(f, imgs_saveload)
+
+                open(io->ImageIO.save(Stream{format"DCX"}(io), imgs), joinpath(tmpdir, "test_io.dcx"), "w")
+                imgs_saveload = open(io->ImageIO.load(Stream{format"DCX"}(io)), joinpath(tmpdir, "test_io.dcx"))
+                @test imgs == imgs_saveload
                 @test typeof(imgs_saveload) == ImageIO.canonical_type(f, imgs_saveload)
            end
         end
